@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1052485364138",
+    "project_id": "azerbaijan-universty-app",
+    "storage_bucket": "azerbaijan-universty-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1052485364138:android:eb6f8abcb15a455c59a3d3",
+        "android_client_info": {
+          "package_name": "com.laman.myapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBeDMjN02REZnQzUAHxYJLizHsYjT9OZL8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
