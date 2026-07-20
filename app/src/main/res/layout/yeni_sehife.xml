@@ -3,260 +3,323 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/background_gradient"
+    android:background="#F2F4F7"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="28dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Şəxsi Məlumatlar"
-            android:textColor="#000080"
-            android:textSize="20sp"
+            android:textColor="#0C0040"
+            android:textSize="22sp"
             android:textStyle="bold"
-            android:layout_marginBottom="10dp"/>
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="20dp"/>
 
         <EditText
             android:id="@+id/etAd"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Adı"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/etSoyad"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Soyadı"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="16dp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Cinsiniz:"
-            android:textColor="#000080"
-            android:textStyle="bold"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="5dp" />
-
-        <RadioGroup
-            android:id="@+id/rgCins"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginBottom="15dp">
+            android:gravity="center_vertical"
+            android:layout_marginStart="15dp"
+            android:layout_marginBottom="16dp">
 
-            <RadioButton
-                android:id="@+id/rbKisi"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Kişi"
-                android:textColor="#000000"
-                android:layout_marginEnd="20dp"
-                android:buttonTint="#000080" />
-            <RadioButton
-                android:id="@+id/rbQadin"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Qadın"
-                android:textColor="#000000"
-                android:buttonTint="#000080" />
+                android:text="Cinsiniz:"
+                android:textColor="#333333"
+                android:textSize="15sp"
+                android:layout_marginEnd="20dp" />
 
-        </RadioGroup>
+            <RadioGroup
+                android:id="@+id/rgCins"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbKisi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Kişi"
+                    android:textColor="#000000"
+                    android:textSize="15sp"
+                    android:layout_marginEnd="30dp"
+                    android:buttonTint="#0C0040" />
+
+                <RadioButton
+                    android:id="@+id/rbQadin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Qadın"
+                    android:textColor="#000000"
+                    android:textSize="15sp"
+                    android:buttonTint="#0C0040" />
+            </RadioGroup>
+        </LinearLayout>
 
         <EditText
             android:id="@+id/etMilliyyet"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Milliyyəti"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/etDogumTarixi"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Doğum tarixi"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:ems="15"
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
             android:inputType="datetime"
-            android:layout_marginBottom="10dp"/>
+            android:layout_marginBottom="16dp"/>
 
         <EditText
             android:id="@+id/etDogulduguYer"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Doğulduğu yer"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/etIsNomresi"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Abituriyentin iş nömrəsi"
             android:textColor="#000000"
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
             android:inputType="number"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/etBal"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Topladığı bal"
             android:textColor="#000000"
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
             android:inputType="number"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/etMobil"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Mobil telefon"
             android:textColor="#000000"
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
             android:inputType="phone"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:layout_marginBottom="24dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Yaşayış və Təhsil"
-            android:textColor="#000080"
-            android:textSize="20sp"
+            android:textColor="#0C0040"
+            android:textSize="22sp"
             android:textStyle="bold"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="10dp"/>
+            android:layout_marginBottom="20dp"/>
 
         <EditText
             android:id="@+id/etQeydiyyatYeri"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
-            android:hint="Daimi qeydiyyat yeri (Şəhər, rayon)"
+            android:hint="Daimi qeydiyyat yeri"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/etUnvan"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Tam ünvan"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/etMezunYer"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
-            android:hint="Bitirdiyi təhsil müəsisəsinin adı"
+            android:hint="Bitirdiyi təhsil müəssisəsi"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="24dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Valideynlər Haqqında"
-            android:textColor="#000080"
-            android:textSize="20sp"
+            android:textColor="#0C0040"
+            android:textSize="22sp"
             android:textStyle="bold"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="10dp"/>
+            android:layout_marginBottom="20dp"/>
 
         <EditText
             android:id="@+id/etAtaAd"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Ata adı və soyadı"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="16dp" />
+
         <EditText
             android:id="@+id/etAtaIs"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Atanın iş yeri"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="16dp" />
+
         <EditText
             android:id="@+id/etAtaTel"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Atanın mobil telefonu"
             android:textColor="#000000"
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
             android:inputType="phone"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/etAnaAd"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Ana adı və soyadı"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="16dp" />
+
         <EditText
             android:id="@+id/etAnaIs"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Ananın iş yeri"
             android:textColor="#000000"
-            android:padding="15dp"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="16dp" />
+
         <EditText
             android:id="@+id/etAnaTel"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="58dp"
             android:background="@drawable/edit_text_rounded_pill"
             android:hint="Ananın mobil telefonu"
             android:textColor="#000000"
-            android:inputType="phone"
-            android:padding="15dp"
-            android:layout_marginBottom="30dp" />
+            android:textColorHint="#999999"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="15sp"
+            android:layout_marginBottom="36dp" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnFinal"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:background="@drawable/button_rounded"
+            android:layout_height="58dp"
+            android:background="@drawable/btn_dark_blue"
             android:text="Qeydiyyatı Tamamla"
-            android:textColor="#000080"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginBottom="50dp" />
+            android:layout_marginBottom="30dp" />
 
     </LinearLayout>
 </ScrollView>

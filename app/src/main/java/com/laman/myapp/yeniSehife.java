@@ -1,14 +1,13 @@
 package com.laman.myapp;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
@@ -50,38 +49,23 @@ public class yeniSehife extends AppCompatActivity {
         qadin = findViewById(R.id.rbQadin);
         Qeydiyyat = findViewById(R.id.btnFinal);
 
-        Qeydiyyat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String Adi = Ad.getText().toString().trim();
-                String Soyadi = Soyad.getText().toString().trim();
-                String Milliyeti=Milliyet.getText().toString().trim();
-                String DogumTarixi=DogumTarix.getText().toString().trim();
-                String DogumYeri=DogumYer.getText().toString().trim();
-                String IsNomi=IsNom.getText().toString().trim();
-                String Bali=Bal.getText().toString().trim();
-                String SexsiNomi=SexsiNom.getText().toString().trim();
-                String QeydiyyatYeri=QeydiyyatYer.getText().toString().trim();
-                String TamUnvani=TamUnvan.getText().toString().trim();
-                String Mektebi=Mekteb.getText().toString().trim();
-                String AtaAdi=AtaAd.getText().toString().trim();
-                String AtaIsi=AtaIs.getText().toString().trim();
-                String AtaNomi=AtaNom.getText().toString().trim();
-                String AnaAdi=AnaAd.getText().toString().trim();
-                String AnaIsi=AnaIs.getText().toString().trim();
-                String AnaNomi=AnaNom.getText().toString().trim();
-                String Kisii=kisi.getText().toString().trim();
-                String Qadini=qadin.getText().toString().trim();
-                if (Adi.isEmpty() || Soyadi.isEmpty() || (!kisi.isChecked() && !qadin.isChecked())) {
-                    Toast.makeText(yeniSehife.this, "Bütün xanaları doldurun!", Toast.LENGTH_SHORT).show();
-                } else {
-                    firebaseYaddaSaxla();
-                }
+        Qeydiyyat.setOnClickListener(v -> {
+            String Adi = Ad.getText().toString().trim();
+            String Soyadi = Soyad.getText().toString().trim();
+            if (Adi.isEmpty() || Soyadi.isEmpty() || (!kisi.isChecked() && !qadin.isChecked())) {
+                Toast.makeText(yeniSehife.this, "Bütün xanaları doldurun!", Toast.LENGTH_SHORT).show();
+            } else {
+                firebaseYaddaSaxla();
             }
         });
     }
 
     private void firebaseYaddaSaxla() {
+        if (mAuth.getCurrentUser() == null) {
+            Toast.makeText(this, "İstifadəçi tapılmadı!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         String userId = mAuth.getCurrentUser().getUid();
         String cins = kisi.isChecked() ? "Kişi" : "Qadın";
 
@@ -107,13 +91,14 @@ public class yeniSehife extends AppCompatActivity {
 
         mDatabase.child(userId).setValue(yeniTelebe)
                 .addOnSuccessListener(aVoid -> {
+                    SharedPreferences prefs = getSharedPreferences("AppPrefs", MODE_PRIVATE);
+                    prefs.edit().putBoolean("isLoggedIn", true).apply();
                     Toast.makeText(yeniSehife.this, "Məlumatlar Firebase-ə yazıldı!", Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(yeniSehife.this, esasSehife.class);
+                    Intent intent = new Intent(yeniSehife.this, PinKodActivity.class);
+                    intent.putExtra("FROM_REGISTRATION", true);
                     startActivity(intent);
                     finish();
                 })
-                .addOnFailureListener(e -> {
-                    Toast.makeText(yeniSehife.this, "Xəta: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                });
+                .addOnFailureListener(e -> Toast.makeText(yeniSehife.this, "Xəta: " + e.getMessage(), Toast.LENGTH_SHORT).show());
     }
 }

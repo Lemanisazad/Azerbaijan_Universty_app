@@ -1,16 +1,19 @@
 package com.laman.myapp;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.Toast;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatButton;
+import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
+import android.widget.Toast;
 
 public class LoginActivity extends AppCompatActivity {
-    EditText loginEmail, loginSifre;
-    Button btnDaxilOl;
+    TextInputEditText loginEmail, loginSifre;
+    AppCompatButton btnDaxilOl;
+    TextView textViewLoginLink;
     FirebaseAuth mAuth;
 
     @Override
@@ -19,9 +22,18 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(R.layout.activity_login);
 
         mAuth = FirebaseAuth.getInstance();
-        loginEmail = findViewById(R.id.loginEmail);
-        loginSifre = findViewById(R.id.loginSifre);
-        btnDaxilOl = findViewById(R.id.btnDaxilOl);
+
+        loginEmail = findViewById(R.id.editTextTextEmail);
+        loginSifre = findViewById(R.id.editTextTextKod);
+        btnDaxilOl = findViewById(R.id.button);
+        textViewLoginLink = findViewById(R.id.textViewLoginLink);
+
+        if (textViewLoginLink != null) {
+            textViewLoginLink.setOnClickListener(v -> {
+                Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                startActivity(intent);
+            });
+        }
 
         btnDaxilOl.setOnClickListener(v -> {
             String email = loginEmail.getText().toString().trim();
@@ -31,7 +43,10 @@ public class LoginActivity extends AppCompatActivity {
                 mAuth.signInWithEmailAndPassword(email, sifre)
                         .addOnCompleteListener(task -> {
                             if (task.isSuccessful()) {
-                                startActivity(new Intent(LoginActivity.this, esasSehife.class));
+                                SharedPreferences prefs = getSharedPreferences("AppPrefs", MODE_PRIVATE);
+                                prefs.edit().putBoolean("isLoggedIn", true).apply();
+
+                                startActivity(new Intent(LoginActivity.this, PinKodActivity.class));
                                 finish();
                             } else {
                                 Toast.makeText(LoginActivity.this, "Xəta: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();

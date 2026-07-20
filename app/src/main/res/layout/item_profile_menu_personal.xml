@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginBottom="12dp">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/menu_personal"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        app:cardCornerRadius="25dp"
+        app:cardElevation="0dp"
+        android:backgroundTint="#FFFFFF">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                app:srcCompat="@drawable/ic_person" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="15dp"
+                android:text="Şəxsi məlumatlar"
+                android:textColor="#000000"
+                android:textSize="16sp" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                app:srcCompat="@drawable/ic_chevron_right" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <LinearLayout
+        android:id="@+id/layout_personal_details"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="15dp"
+        android:visibility="gone"
+        android:background="#F9F9F9">
+
+        <TextView android:id="@+id/tvAd" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ad: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvSoyad" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Soyad: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvCins" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cins: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvMilliyet" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Milliyət: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvDogumTarixi" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Doğum tarixi: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvDogumYeri" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Doğum yeri: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvIsNomresi" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="İş nömrəsi: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvBal" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bal: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvTel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Telefon: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvQeydiyyatYeri" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Qeydiyyat yeri: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvUnvan" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ünvan: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvMezunYer" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Məzun olduğu yer: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvAtaAd" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ata adı: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvAtaIs" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Atanın işi: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvAtaTel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Atanın nömrəsi: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvAnaAd" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ana adı: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvAnaIs" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ananın işi: " android:padding="5dp"/>
+        <TextView android:id="@+id/tvAnaTel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ananın nömrəsi: " android:padding="5dp"/>
+    </LinearLayout>
+</LinearLayout>

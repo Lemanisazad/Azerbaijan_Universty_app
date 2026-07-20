@@ -5,140 +5,219 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/background_gradient"
+    android:background="#F0F2F8"
     android:fillViewport="true"
     tools:context=".MainActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="30dp">
-
-        <ImageView
-            android:id="@+id/imageViewLogo"
-            android:layout_width="92dp"
-            android:layout_height="94dp"
-            android:layout_marginTop="50dp"
-            android:scaleType="centerInside"
-            android:src="@drawable/au"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/textViewUniName"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:text="AZƏRBAYCAN\nUNİVERSİTETİ"
-            android:textColor="#000080"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/imageViewLogo" />
+        android:paddingBottom="40dp"
+        android:paddingTop="80dp">
 
         <TextView
             android:id="@+id/textViewTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="8dp"
             android:text="Qeydiyyat"
             android:textColor="#000000"
-            android:textSize="26sp"
+            android:textSize="24sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.498"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textViewUniName" />
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <EditText
-            android:id="@+id/editTextTextEmail"
+        <TextView
+            android:id="@+id/labelEmail"
             android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="32dp"
-            android:layout_marginTop="30dp"
-            android:layout_marginEnd="32dp"
-            android:background="@drawable/edit_text_rounded_pill"
-            android:hint="Email ünvanı"
-            android:inputType="textEmailAddress"
-            android:padding="15dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginEnd="28dp"
+            android:text="Email ünvanı"
             android:textColor="#000000"
-            android:textColorHint="#505050"
+            android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textViewTitle" />
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/layoutKod"
+            android:id="@+id/layoutEmail"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="32dp"
-            android:layout_marginTop="15dp"
-            android:layout_marginEnd="32dp"
-            app:boxBackgroundMode="none"
-            app:passwordToggleEnabled="true"
-            app:passwordToggleTint="#000000"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="28dp"
+            app:hintEnabled="false"
+            app:boxBackgroundColor="#FFFFFF"
+            app:boxCornerRadiusBottomEnd="30dp"
+            app:boxCornerRadiusBottomStart="30dp"
+            app:boxCornerRadiusTopEnd="30dp"
+            app:boxCornerRadiusTopStart="30dp"
+            app:boxStrokeColor="#000000"
+            app:boxStrokeWidth="1dp"
+            app:startIconDrawable="@drawable/ic_email"
+            app:startIconTint="#000000"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editTextTextEmail">
+            app:layout_constraintTop_toBottomOf="@+id/labelEmail">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextTextEmail"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:hint="example@au.edu.az"
+                android:inputType="textEmailAddress"
+                android:textColor="#000000"
+                android:textColorHint="#AAAAAA"
+                android:textSize="15sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/labelSifre"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginEnd="28dp"
+            android:text="Şifrə"
+            android:textColor="#000000"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/layoutEmail" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutKod"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="28dp"
+            app:hintEnabled="false"
+            app:boxBackgroundColor="#FFFFFF"
+            app:boxCornerRadiusBottomEnd="30dp"
+            app:boxCornerRadiusBottomStart="30dp"
+            app:boxCornerRadiusTopEnd="30dp"
+            app:boxCornerRadiusTopStart="30dp"
+            app:boxStrokeColor="#000000"
+            app:boxStrokeWidth="1dp"
+            app:endIconMode="password_toggle"
+            app:endIconTint="#000000"
+            app:startIconDrawable="@drawable/ic_lock"
+            app:startIconTint="#000000"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/labelSifre">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editTextTextKod"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:hint="Şifrə daxil edin"
+                android:layout_height="58dp"
+                android:hint="••••••••"
                 android:inputType="textPassword"
-                android:padding="15dp"
                 android:textColor="#000000"
-                android:textColorHint="#505050"
-                android:background="@drawable/edit_text_rounded_pill"/>
+                android:textColorHint="#CCCCCC"
+                android:textSize="15sp" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/labelSifreTekrar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginEnd="28dp"
+            android:text="Şifrənin təkrarı"
+            android:textColor="#000000"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/layoutKod" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/layoutKodTekrar"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="32dp"
-            android:layout_marginTop="15dp"
-            android:layout_marginEnd="32dp"
-            app:boxBackgroundMode="none"
-            app:passwordToggleEnabled="true"
-            app:passwordToggleTint="#000000"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="28dp"
+            app:hintEnabled="false"
+            app:boxBackgroundColor="#FFFFFF"
+            app:boxCornerRadiusBottomEnd="30dp"
+            app:boxCornerRadiusBottomStart="30dp"
+            app:boxCornerRadiusTopEnd="30dp"
+            app:boxCornerRadiusTopStart="30dp"
+            app:boxStrokeColor="#000000"
+            app:boxStrokeWidth="1dp"
+            app:endIconMode="password_toggle"
+            app:endIconTint="#000000"
+            app:startIconDrawable="@drawable/ic_lock"
+            app:startIconTint="#000000"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/layoutKod">
+            app:layout_constraintTop_toBottomOf="@+id/labelSifreTekrar">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editTextTextKodTekrar"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:hint="Şifrənin təkrarı"
+                android:layout_height="58dp"
+                android:hint="••••••••"
                 android:inputType="textPassword"
-                android:padding="15dp"
-                android:textColor="#000000"
-                android:textColorHint="#505050"
-                android:background="@drawable/edit_text_rounded_pill"/>
+                android:textColor="#222222"
+                android:textColorHint="#CCCCCC"
+                android:textSize="15sp" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/button"
             android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="32dp"
-            android:layout_marginTop="40dp"
-            android:layout_marginEnd="32dp"
-            android:background="@drawable/button_rounded"
+            android:layout_height="58dp"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="36dp"
+            android:layout_marginEnd="28dp"
+            android:background="@drawable/button_rounded_dark"
             android:text="Tamamla"
             android:textAllCaps="false"
-            android:textColor="#000000"
+            android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:onClick="btnTamamla"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/layoutKodTekrar" />
+
+        <TextView
+            android:id="@+id/textViewLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Artıq hesabınız var? "
+            android:textColor="#666666"
+            android:textSize="14sp"
+            app:layout_constraintBaseline_toBaselineOf="@+id/textViewLoginLink"
+            app:layout_constraintEnd_toStartOf="@+id/textViewLoginLink"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/button" />
+
+        <TextView
+            android:id="@+id/textViewLoginLink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Giriş edin"
+            android:textColor="#000000"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/textViewLogin"
+            app:layout_constraintTop_toBottomOf="@+id/button" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="tund_mavi">#0C0040</color>
+    <color name="boz">#757575</color>
+    <color name="background_gray">#F4F6FA</color>
+    <color name="logout_red">#D32F2F</color>
+    <color name="item_icon_bg">#E8EAF6</color>
 </resources>

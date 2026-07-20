@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView android:id="@+id/tvAd" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Ad: "/>
+        <TextView android:id="@+id/tvSoyad" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Soyad: "/>
+        <TextView android:id="@+id/tvCins" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Cins: "/>
+        <TextView android:id="@+id/tvMilliyet" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Milliyət: "/>
+        <TextView android:id="@+id/tvDogumTarixi" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Doğum tarixi: "/>
+        <TextView android:id="@+id/tvDogumYeri" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Doğum yeri: "/>
+        <TextView android:id="@+id/tvIsNomresi" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="İş nömrəsi: "/>
+        <TextView android:id="@+id/tvBal" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Bal: "/>
+        <TextView android:id="@+id/tvTel" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Telefon: "/>
+        <TextView android:id="@+id/tvQeydiyyatYeri" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Qeydiyyat yeri: "/>
+        <TextView android:id="@+id/tvUnvan" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Ünvan: "/>
+        <TextView android:id="@+id/tvMezunYer" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Məzun olduğu yer: "/>
+        <TextView android:id="@+id/tvAtaAd" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Ata adı: "/>
+        <TextView android:id="@+id/tvAtaIs" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Atanın işi: "/>
+        <TextView android:id="@+id/tvAtaTel" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Atanın nömrəsi: "/>
+        <TextView android:id="@+id/tvAnaAd" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Ana adı: "/>
+        <TextView android:id="@+id/tvAnaIs" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Ananın işi: "/>
+        <TextView android:id="@+id/tvAnaTel" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:padding="8dp" android:text="Ananın nömrəsi: "/>
+
+    </LinearLayout>
+</ScrollView>

@@ -2,12 +2,12 @@ package com.laman.myapp;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
+import android.widget.TextView; // Button əvəzinə TextView import edildi
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class AuthSecimActivity extends AppCompatActivity {
-    Button btnGiris, btnQeydiyyat;
+    TextView btnGiris, btnQeydiyyat;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -16,15 +16,22 @@ public class AuthSecimActivity extends AppCompatActivity {
 
         btnGiris = findViewById(R.id.btnGirisSecim);
         btnQeydiyyat = findViewById(R.id.btnQeydiyyatSecim);
-        btnGiris.setOnClickListener(v -> {
-            Intent intent = new Intent(AuthSecimActivity.this, LoginActivity.class);
-            startActivity(intent);
-        });
-        btnQeydiyyat.setOnClickListener(v -> {
-            Intent intent = new Intent(AuthSecimActivity.this, MainActivity.class);
-            startActivity(intent);
-        });
+
+        if (btnGiris != null) {
+            btnGiris.setOnClickListener(v -> {
+                Intent intent = new Intent(AuthSecimActivity.this, LoginActivity.class);
+                startActivity(intent);
+            });
+        }
+
+        if (btnQeydiyyat != null) {
+            btnQeydiyyat.setOnClickListener(v -> {
+                Intent intent = new Intent(AuthSecimActivity.this, MainActivity.class);
+                startActivity(intent);
+            });
+        }
     }
+
     @Override
     protected void onStart() {
         super.onStart();
